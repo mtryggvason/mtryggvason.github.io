@@ -42,6 +42,15 @@
         left: 0;
         padding: 32px;
       }
+      .micro-projects {
+        margin-top: 32px;
+      }
+      .micro-projects .title {
+        margin-bottom: 8px;
+      }
+      .micro-projects a strong {
+        color: inherit;
+      }
       .is-fixed {
         position: fixed;
       }
@@ -65,6 +74,11 @@
         {% endif %}
         <p class="title is-6">Hi there, my name is Magnus. I work as a Software Engineer for <a href="https://www.apian.aero/" target="_blank">Apian</a>, where I'm part of a team revolutionising healthcare logistics.</p>
         <p class="title is-6">I enjoy doing online shenanigans mostly using Javascript. On this page you can find see some shenanignas that I have come up with.</p>
+        <div class="micro-projects">
+          <h3 class="title is-5">Micro projects</h3>
+          <p><a target="_blank" href="https://mtryggvason.github.io/dot-matrix-cam/"><strong>Dot Matrix Cam</strong></a><br>
+          Turns your camera into a live dot-matrix image. Written in Rust, running in the browser with WebAssembly.</p>
+        </div>
         </section>
         <section class="column">
           <div class="columns is-multiline is-offset-one-third">
