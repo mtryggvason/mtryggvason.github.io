@@ -1,0 +1,135 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Totoli, an app for children | Magnus Tryggvason</title>
+  <meta name="description" content="Totoli was a calm digital playground for young children. Magnus Tryggvason developed ten of its games in Flutter.">
+  <meta property="og:title" content="Totoli, an app for children">
+  <meta property="og:description" content="A calm digital playground for young children, built in Flutter.">
+  <meta property="og:image" content="https://mtryggvason.github.io/images/totoli.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap">
+  <link rel="stylesheet" href="totoli.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav"><a href="/">Magnus Tryggvason</a></nav>
+    <div class="hero-sun" data-lottie="sun"></div>
+    <div class="hero-parade" data-lottie="parade" role="img" aria-label="Totoli's five animals walking in a line: a hippo, a stork, a lion, and an elephant with a monkey on its back"></div>
+  </header>
+
+  <main>
+    <section class="wrap split intro">
+      <div>
+        <h1>Totoli, an app for children</h1>
+        <p class="role">Game development, concept, Flutter<br>2022–2023</p>
+      </div>
+      <div class="text">
+        <p>Totoli was a digital playground for two- to five-year-olds. It had no ads and no autoplay, and every visit came to a gentle end. Children explored it on their own, at their own pace.</p>
+        <p>I developed ten of its games and worked on the overall concept with a small team. The app is no longer available, so I rebuilt parts of it here with the original artwork, animation and sound.</p>
+      </div>
+    </section>
+
+    <figure class="wrap photo">
+      <img src="assets/img/photo.webp" width="1116" height="1160" alt="A child sitting in a play tent, holding up a tablet showing the Totoli animals">
+    </figure>
+
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="wrap split">
+        <h2 id="map-title">One map, no menus</h2>
+        <div class="text">
+          <p>Most of our players couldn't read yet, so the whole app was a place to wander through. Each island covered one area of development: creativity, emotions, culture, thinking and movement.</p>
+          <p>Nearly everything on it reacts to a tap. Try the whale.</p>
+        </div>
+      </div>
+      <div class="map-scroll" tabindex="0" role="region" aria-label="The Totoli map. Tap things to play them.">
+        <div class="map" id="map"><img class="map-bg" src="assets/img/map.svg" alt=""></div>
+      </div>
+    </section>
+
+    <section class="dance-section" aria-labelledby="dance-title">
+      <div class="wrap split">
+        <h2 id="dance-title">Choreograph a hippo</h2>
+        <div class="text">
+          <p>The dancing game is a first step into programming. Children line up four moves, then the hippo performs them in order, with a costume change and a new song for each.</p>
+          <p>This is a working version. Pick four moves, with your sound on.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="stage" id="stage">
+          <div class="stage-bg" id="stage-bg"></div>
+          <ol class="slots" id="slots" aria-label="Your sequence"></ol>
+          <div class="dancer" id="dancer"></div>
+          <div class="puff" id="puff"></div>
+          <div class="moves" id="moves" role="group" aria-label="Dance moves"></div>
+          <button class="stop" id="stop" type="button" hidden>Stop dancing</button>
+          <p class="sr-only" id="dance-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap games" aria-labelledby="games-title">
+      <div class="split">
+        <h2 id="games-title">The games I developed</h2>
+        <div class="text">
+          <p>There are no scores to chase and no way to lose. A wrong move gets a funny sound or a second try, and the reward is usually a small show from one of the animals.</p>
+          <p>Press play for a scene from each game, with its original music and sound effects.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <figure><video controls playsinline preload="none" width="1280" height="800" poster="assets/img/game-splash.webp" src="assets/video/splash.mp4" aria-label="A hippo bouncing off a giant rubber duck towards a row of bubbles with monsters inside"></video><figcaption><b>Splash</b> Bounce the hippo off a rubber duck to pop the bubbles overhead.</figcaption></figure>
+        <figure><video controls playsinline preload="none" width="1280" height="800" poster="assets/img/game-synthesizer.webp" src="assets/video/synthesizer.mp4" aria-label="A giant underwater face with sea creatures around it"></video><figcaption><b>Synthesizer</b> Wake up a sea monster and its fish to layer beats and loops.</figcaption></figure>
+        <figure><video controls playsinline preload="none" width="1280" height="800" poster="assets/img/game-dressing.webp" src="assets/video/dressing.mp4" aria-label="A lion wearing a crown, a moustache and heart-patterned shorts"></video><figcaption><b>Dressing up</b> Put hats, masks and shirts on the animals before they go out.</figcaption></figure>
+        <figure><video controls playsinline preload="none" width="1280" height="800" poster="assets/img/game-emotions.webp" src="assets/video/feelings.mp4" aria-label="A frightened lion at night with a bird on its head"></video><figcaption><b>Feelings</b> Pick a feeling and watch the lion act it out.</figcaption></figure>
+        <figure><video controls playsinline preload="none" width="1280" height="800" poster="assets/img/game-bubble.webp" src="assets/video/bubble.mp4" aria-label="Musical instruments with faces floating inside soap bubbles"></video><figcaption><b>Bubbles</b> Pop bubbles full of instruments, animals, robots and monsters to hear them.</figcaption></figure>
+        <figure><video controls playsinline preload="none" width="1280" height="800" poster="assets/img/game-recycling.webp" src="assets/video/recycling.mp4" aria-label="Four recycling bins with faces waiting for a plastic bottle"></video><figcaption><b>Recycling</b> Feed each piece of rubbish to the right bin.</figcaption></figure>
+        <figure><video controls playsinline preload="none" width="1280" height="800" poster="assets/img/game-dancing.webp" src="assets/video/dancing.mp4" aria-label="A hippo dancing ballet in a tutu under a row of four dance moves"></video><figcaption><b>Dancing</b> Build a routine, then watch it performed.</figcaption></figure>
+        <figure>
+          <div class="puzzles">
+            <img loading="lazy" src="assets/img/puzzle-jigsaw.webp" alt="Jigsaw puzzle of a fish">
+            <img loading="lazy" src="assets/img/puzzle-rotating.webp" alt="Puzzle of a camper van with rotated tiles">
+            <img loading="lazy" src="assets/img/puzzle-sliding.webp" alt="Sliding tile puzzle of food">
+          </div>
+          <figcaption><b>Three puzzles</b> A jigsaw, a rotating puzzle and a sliding puzzle.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="night" aria-labelledby="night-title">
+      <div class="wrap split">
+        <h2 id="night-title">Bedtime for the app</h2>
+        <div class="text">
+          <p>Toddlers can't read a clock, but they know what bedtime looks like. Parents chose a session of 10, 20 or 40 minutes. Near the end, a rocket carried the child to the moon for a last, quiet activity.</p>
+          <p>Then the moon got sleepy, and it was the child who put it to bed. Drag the hat onto the moon.</p>
+        </div>
+      </div>
+      <div class="sky" id="sky">
+        <div class="moon" id="moon" role="img" aria-label="The moon"></div>
+        <button class="hat" id="hat" type="button" aria-label="Put the sleeping hat on the moon"><img src="assets/img/moon_hat.svg" alt="" draggable="false"></button>
+        <button class="wake" id="wake" type="button" hidden>Wake the moon</button>
+      </div>
+    </section>
+
+    <section class="wrap split credits">
+      <h2>Credits</h2>
+      <div class="text">
+        <p>Totoli was made by a team of designers, illustrators, animators, engineers and early-childhood experts. All artwork, animation and sound on this page comes from the app.</p>
+        <p>Product designer and art director Pascal Ruelle tells the design side of the story in <a href="https://www.pascalruelle.com/work/totoli">his case study</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <a href="/">Back to all work</a>
+  </footer>
+
+  <script src="assets/lottie.min.js"></script>
+  <script src="map-data.js"></script>
+  <script src="totoli.js"></script>
+</body>
+</html>
