@@ -8,15 +8,20 @@
   // One sound at a time, fetched on first use.
   let current;
   const stopSound = () => { if (current) { current.pause(); current = null; } };
-  const videos = [...document.querySelectorAll('video')];
+  const clips = [...document.querySelectorAll('.clip')];
+  const setClipSound = (clip, on) => {
+    clip.querySelector('video').muted = !on;
+    clip.setAttribute('aria-pressed', on);
+    clip.querySelector('.clip-label').textContent = on ? 'Mute' : 'Click for sound';
+  };
+  const muteClips = () => clips.forEach((c) => setClipSound(c, false));
   const sound = (file) => {
     stopSound();
-    videos.forEach((v) => v.pause());
+    muteClips();
     current = new Audio(`assets/audio/${file}`);
     current.play().catch(() => {});
     return current;
   };
-  const effect = (file) => new Audio(`assets/audio/${file}`).play().catch(() => {});
 
   // Load things shortly before they scroll in.
   const near = (el, fn) => new IntersectionObserver((entries, io) => {
@@ -35,15 +40,27 @@
     loopWhileVisible(el, load(el, el.dataset.lottie, { loop: true }));
   });
 
-  // Playing a video silences everything else. Videos pause when scrolled away.
-  videos.forEach((v) => {
-    v.addEventListener('play', () => {
-      reset();
-      videos.forEach((other) => { if (other !== v) other.pause(); });
+  // Clips loop silently while visible. A click restarts one with sound.
+  clips.forEach((clip) => {
+    const v = clip.querySelector('video');
+    v.muted = true;
+    clip.addEventListener('click', () => {
+      const on = v.muted;
+      muteClips();
+      if (!on) { if (calm) v.pause(); return; }
+      stopSound();
+      setClipSound(clip, true);
+      v.currentTime = 0;
+      v.play().catch(() => {});
     });
     new IntersectionObserver((entries) => {
-      if (!entries[entries.length - 1].isIntersecting && !document.fullscreenElement) v.pause();
-    }).observe(v);
+      if (entries[entries.length - 1].isIntersecting) {
+        if (!calm) v.play().catch(() => {});
+      } else {
+        v.pause();
+        setClipSound(clip, false);
+      }
+    }, { threshold: 0.25 }).observe(clip);
   });
 
   // --- Map ---
@@ -75,110 +92,6 @@
       });
     });
   });
-
-  // --- Dancing game ---
-  const DANCES = [
-    { id: 'flamengo', label: 'Flamenco', color: '#FCB6B0' },
-    { id: 'ballet', label: 'Ballet', color: '#C6E1EC' },
-    { id: 'austro', label: 'Folk dance', color: '#D5F2A7' },
-    { id: 'disco', label: 'Disco', color: '#F5BFDC' },
-    { id: 'fitness', label: 'Fitness', color: '#FFB68D' },
-    { id: 'hiphop', label: 'Hip hop', color: '#F9D083' },
-  ];
-  const LENGTH = 4;
-  const stage = $('stage');
-  const dancer = $('dancer');
-  const slots = $('slots');
-  const moves = $('moves');
-  const stop = $('stop');
-  const status = $('dance-status');
-  let sequence = [];
-  let run = 0; // bumped to cancel whatever is in progress
-  let dancerAnims = [];
-
-  const showDancer = (names, loop) => {
-    dancerAnims.forEach((a) => a.destroy());
-    dancer.replaceChildren();
-    dancerAnims = names.map((name) => {
-      const layer = document.createElement('div');
-      dancer.append(layer);
-      return load(layer, name, { loop, autoplay: loop ? !calm : true });
-    });
-  };
-  const drawSlots = (active = -1) => {
-    slots.replaceChildren(...Array.from({ length: LENGTH }, (_, i) => {
-      const li = document.createElement('li');
-      const dance = sequence[i];
-      li.className = i === active ? 'on' : '';
-      const img = new Image();
-      img.src = `assets/img/${dance ? `dance_${dance.id}` : 'empty_slot'}.svg`;
-      img.alt = dance ? dance.label : 'Empty';
-      li.append(img);
-      return li;
-    }));
-  };
-  const puff = () => {
-    effect('puff.mp3');
-    if (calm) return;
-    const a = load($('puff'), 'dance_transition', { autoplay: true });
-    a.addEventListener('complete', () => a.destroy());
-  };
-  const reset = () => {
-    const wasDancing = stage.classList.contains('dancing');
-    run++;
-    stopSound();
-    sequence = [];
-    stage.classList.remove('dancing');
-    $('stage-bg').replaceChildren();
-    drawSlots();
-    const hadFocus = document.activeElement === stop;
-    stop.hidden = true;
-    showDancer(['dance_waiting_body', 'dance_waiting_arms'], true);
-    if (wasDancing) status.textContent = 'Pick four moves.';
-    if (hadFocus) moves.firstElementChild.focus({ preventScroll: true });
-  };
-  const perform = (i, id) => {
-    if (id !== run) return;
-    if (i === sequence.length) { reset(); return; }
-    const dance = sequence[i];
-    const bg = document.createElement('i');
-    bg.style.background = dance.color;
-    $('stage-bg').append(bg);
-    drawSlots(i);
-    status.textContent = `Now dancing: ${dance.label}`;
-    showDancer([`dance_${dance.id}`], true);
-    puff();
-    const audio = sound(`dance_${dance.id}.mp3`);
-    let done = false;
-    const next = () => { if (!done) { done = true; perform(i + 1, id); } };
-    audio.addEventListener('ended', next);
-    setTimeout(next, 11000); // in case the browser blocks or drops the sound
-  };
-  DANCES.forEach((dance) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', dance.label);
-    b.innerHTML = `<img src="assets/img/dance_${dance.id}.svg" alt="">`;
-    b.addEventListener('click', () => {
-      if (sequence.length >= LENGTH) return;
-      sequence.push(dance);
-      effect('pop.mp3');
-      drawSlots();
-      status.textContent = `${dance.label} added, ${sequence.length} of ${LENGTH}`;
-      if (sequence.length === LENGTH) {
-        const id = ++run;
-        const hadFocus = moves.contains(document.activeElement);
-        stage.classList.add('dancing');
-        stop.hidden = false;
-        if (hadFocus) stop.focus({ preventScroll: true });
-        setTimeout(() => perform(0, id), 600);
-      }
-    });
-    moves.append(b);
-  });
-  stop.addEventListener('click', reset);
-  drawSlots();
-  near(stage, reset);
 
   // --- Moon. Frame ranges are the ones the app used. ---
   const FRAMES = { laugh: [0, 43], sleep: [43, 90], snore: [90, 188] };
